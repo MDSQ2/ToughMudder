@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f1a2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Tough Mudder 15K — 12 Month Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mud-orange: #e8531a;
+  --mud-orange-dark: #b83d0f;
+  --mud-orange-light: #ff7940;
+  --bg-deep: #0a1628;
+  --bg-card: #0f1e35;
+  --bg-card2: #162840;
+  --bg-card3: #1a3050;
+  --border: rgba(255,255,255,0.08);
+  --border-accent: rgba(232,83,26,0.4);
+  --text-primary: #f0ede8;
+  --text-secondary: #8a9bb5;
+  --text-muted: #4a5d78;
+  --green: #22c55e;
+  --green-dark: #166534;
+  --amber: #f59e0b;
+  --blue: #3b82f6;
+  --hr-z1: #60a5fa;
+  --hr-z2: #34d399;
+  --hr-z3: #fbbf24;
+  --hr-z4: #f97316;
+  --hr-z5: #ef4444;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  font-family: 'Barlow', sans-serif;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+ 
+/* ---- HEADER ---- */
+#app-header {
+  background: linear-gradient(135deg, #0a1628 0%, #0f2240 50%, #1a1008 100%);
+  border-bottom: 1px solid var(--border-accent);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+}
+.header-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: 0.5px;
+  color: var(--mud-orange);
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+}
+.header-logo span { color: var(--text-primary); }
+.header-progress-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.progress-bar-outer {
+  flex: 1;
+  height: 6px;
+  background: var(--bg-card3);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.progress-bar-inner {
+  height: 100%;
+  background: linear-gradient(90deg, var(--mud-orange-dark), var(--mud-orange-light));
+  border-radius: 3px;
+  transition: width 0.5s ease;
+}
+.progress-pct {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--mud-orange);
+  min-width: 48px;
+  text-align: right;
+}
+.header-nav {
+  display: flex;
+  gap: 4px;
+}
+.nav-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.nav-btn:hover, .nav-btn.active {
+  background: var(--mud-orange);
+  border-color: var(--mud-orange);
+  color: #fff;
+}
+ 
+/* ---- STATS BAR ---- */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.stat-cell {
+  padding: 8px 16px;
+  border-right: 1px solid var(--border);
+  text-align: center;
+}
+.stat-cell:last-child { border-right: none; }
+.stat-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+.stat-value {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--text-primary);
+}
+.stat-value.accent { color: var(--mud-orange); }
+ 
+/* ---- MAIN ---- */
+main { padding: 0 0 60px; }
+ 
+/* ---- VIEWS ---- */
+.view { display: none; }
+.view.active { display: block; }
+ 
+/* ---- TODAY VIEW ---- */
+#today-date-bar {
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.today-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.phase-badge {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 3px;
+  background: var(--mud-orange);
+  color: #fff;
+}
+.phase-badge.green { background: var(--green-dark); color: #86efac; }
+.phase-badge.blue { background: #1e3a8a; color: #93c5fd; }
+.phase-badge.amber { background: #78350f; color: #fcd34d; }
+ 
+/* WORKOUT CARD */
+.workout-card {
+  margin: 16px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.workout-card.complete { border-color: rgba(34,197,94,0.4); }
+.workout-card.rest-day { border-color: var(--border); opacity: 0.7; }
+ 
+.workout-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.workout-type-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.icon-run { background: rgba(239,68,68,0.15); }
+.icon-strength { background: rgba(232,83,26,0.15); }
+.icon-hiit { background: rgba(245,158,11,0.15); }
+.icon-rest { background: rgba(59,130,246,0.15); }
+.icon-active { background: rgba(34,197,94,0.15); }
+.icon-obstacle { background: rgba(168,85,247,0.15); }
+ 
+.workout-title-wrap { flex: 1; }
+.workout-type-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 1px;
+}
+.workout-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--text-primary);
+}
+.workout-duration-badge {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-card3);
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+ 
+.workout-meta {
+  padding: 12px 16px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+}
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.meta-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+ 
+.workout-body {
+  padding: 14px 16px;
+}
+.workout-description {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+.workout-exercises {
+  list-style: none;
+  margin-bottom: 14px;
+}
+.workout-exercises li {
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.workout-exercises li:last-child { border-bottom: none; }
+.workout-exercises li::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--mud-orange);
+  flex-shrink: 0;
+}
+ 
+.hr-zones-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.hr-zone-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 3px;
+  letter-spacing: 0.3px;
+}
+.z1 { background: rgba(96,165,250,0.15); color: var(--hr-z1); }
+.z2 { background: rgba(52,211,153,0.15); color: var(--hr-z2); }
+.z3 { background: rgba(251,191,36,0.15); color: var(--hr-z3); }
+.z4 { background: rgba(249,115,22,0.15); color: var(--hr-z4); }
+.z5 { background: rgba(239,68,68,0.15); color: var(--hr-z5); }
+ 
+.workout-footer {
+  padding: 12px 16px;
+  background: var(--bg-card2);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.complete-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-family: 'Barlow', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.complete-btn:hover { border-color: var(--green); color: var(--green); }
+.complete-btn.done {
+  border-color: var(--green);
+  background: rgba(34,197,94,0.1);
+  color: var(--green);
+}
+.complete-btn .checkmark {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.complete-btn.done .checkmark::after {
+  content: '✓';
+  font-size: 11px;
+  line-height: 1;
+}
+.notes-input {
+  flex: 1;
+  min-width: 180px;
+  background: var(--bg-card3);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text-primary);
+  font-family: 'Barlow', sans-serif;
+  font-size: 12px;
+  padding: 7px 10px;
+  resize: none;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.notes-input::placeholder { color: var(--text-muted); }
+.notes-input:focus { border-color: var(--mud-orange); }
+ 
+/* ---- REST DAY CARD ---- */
+.rest-content {
+  padding: 20px 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+ 
+/* ---- NUTRITION TIP ---- */
+.nutrition-card {
+  margin: 0 20px 16px;
+  background: var(--bg-card);
+  border: 1px solid rgba(245,158,11,0.2);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+.nutrition-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.nutrition-icon {
+  font-size: 16px;
+}
+.nutrition-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--amber);
+}
+.nutrition-tip {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+ 
+/* ---- CALENDAR VIEW ---- */
+.calendar-wrap { padding: 16px 20px; }
+.cal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.cal-month-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.cal-nav-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-size: 16px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.cal-nav-btn:hover { border-color: var(--mud-orange); color: var(--mud-orange); }
+ 
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.cal-day-header {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  padding: 4px 0;
+}
+.cal-day {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s;
+  padding: 2px;
+  position: relative;
+  overflow: hidden;
+}
+.cal-day:hover { border-color: var(--mud-orange-light); }
+.cal-day.empty { background: transparent; border-color: transparent; cursor: default; }
+.cal-day.today { border-color: var(--mud-orange); }
+.cal-day.complete { background: rgba(34,197,94,0.1); border-color: rgba(34,197,94,0.3); }
+.cal-day.has-workout .cal-dot { background: var(--mud-orange); }
+.cal-day.rest-day .cal-dot { background: var(--hr-z1); }
+.cal-day-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--text-primary);
+}
+.cal-day.empty .cal-day-num { color: transparent; }
+.cal-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: transparent;
+  margin-top: 2px;
+}
+.cal-day-type {
+  font-size: 8px;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.1;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cal-detail {
+  margin-top: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  display: none;
+}
+.cal-detail.visible { display: block; }
+.cal-detail-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+.cal-detail-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+ 
+/* ---- PLAN VIEW ---- */
+.plan-wrap { padding: 16px 20px; }
+.phase-section { margin-bottom: 24px; }
+.phase-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--mud-orange);
+  margin-bottom: 2px;
+}
+.phase-subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+.week-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-bottom: 4px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.week-row:hover { border-color: var(--mud-orange); }
+.week-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-muted);
+  min-width: 50px;
+}
+.week-desc {
+  flex: 1;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.week-complete-bar {
+  width: 60px;
+  height: 4px;
+  background: var(--bg-card3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.week-complete-fill {
+  height: 100%;
+  background: var(--green);
+  border-radius: 2px;
+}
+ 
+/* ---- NUTRITION VIEW ---- */
+.nutrition-wrap { padding: 16px 20px; }
+.nutrition-section { margin-bottom: 24px; }
+.nutrition-section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--amber);
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(245,158,11,0.2);
+}
+.nutrition-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+}
+.nutrition-item-title {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+}
+.nutrition-item-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+ 
+/* ---- HR ZONE LEGEND ---- */
+.hr-legend {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin: 12px 0;
+}
+.hr-legend-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px;
+  text-align: center;
+}
+.hr-legend-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 2px;
+}
+.hr-legend-desc {
+  font-size: 10px;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+.hr-legend-bpm {
+  font-size: 10px;
+  font-weight: 500;
+  margin-top: 2px;
+}
+ 
+/* ---- MOBILE ---- */
+@media (max-width: 600px) {
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .header-nav { flex-wrap: wrap; }
+  .cal-day-type { display: none; }
+}
+ 
+/* ---- TOAST ---- */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--green-dark);
+  color: #86efac;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 20px;
+  border-radius: 100px;
+  border: 1px solid rgba(34,197,94,0.3);
+  transition: transform 0.3s ease;
+  z-index: 999;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+ 
+/* Jump to today */
+.jump-today-btn {
+  background: transparent;
+  border: 1px solid var(--mud-orange);
+  color: var(--mud-orange);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.jump-today-btn:hover { background: var(--mud-orange); color: #fff; }
+ 
+.prev-next-row {
+  display: flex;
+  gap: 8px;
+  margin: 0 20px 16px;
+  justify-content: space-between;
+}
+.prev-next-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-family: 'Barlow', sans-serif;
+  font-size: 12px;
+  padding: 6px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex: 1;
+}
+.prev-next-btn:hover { border-color: var(--mud-orange); color: var(--mud-orange); }
+.prev-next-btn:disabled { opacity: 0.3; cursor: default; }
+</style>
+</head>
+<body>
+ 
+<div id="app-header">
+  <div class="header-inner">
+    <div class="header-logo">TOUGH<span>MUDDER</span></div>
+    <div class="header-progress-wrap">
+      <div class="progress-bar-outer">
+        <div class="progress-bar-inner" id="header-progress-bar" style="width:0%"></div>
+      </div>
+      <div class="progress-pct" id="header-progress-pct">0%</div>
+    </div>
+    <div class="header-nav">
+      <button class="nav-btn active" onclick="showView('today')">Today</button>
+      <button class="nav-btn" onclick="showView('calendar')">Calendar</button>
+      <button class="nav-btn" onclick="showView('plan')">Plan</button>
+      <button class="nav-btn" onclick="showView('nutrition')">Nutrition</button>
+    </div>
+  </div>
+  <div class="stats-bar">
+    <div class="stat-cell">
+      <div class="stat-label">Completed</div>
+      <div class="stat-value accent" id="stat-completed">0</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-label">Remaining</div>
+      <div class="stat-value" id="stat-remaining">156</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-label">Current Week</div>
+      <div class="stat-value" id="stat-week">1</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-label">Current Phase</div>
+      <div class="stat-value" id="stat-phase">Base</div>
+    </div>
+  </div>
+</div>
+ 
+<main>
+ 
+<!-- TODAY VIEW -->
+<div id="view-today" class="view active">
+  <div id="today-date-bar">
+    <div class="today-label" id="today-label">Loading...</div>
+    <span class="phase-badge" id="today-phase-badge">Base Build</span>
+  </div>
+  <div class="prev-next-row">
+    <button class="prev-next-btn" id="btn-prev-day" onclick="changeDay(-1)">← Previous</button>
+    <button class="jump-today-btn" onclick="jumpToToday()">Today</button>
+    <button class="prev-next-btn" id="btn-next-day" onclick="changeDay(1)">Next →</button>
+  </div>
+  <div id="today-workout-container"></div>
+  <div id="today-nutrition-container"></div>
+</div>
+ 
+<!-- CALENDAR VIEW -->
+<div id="view-calendar" class="view">
+  <div class="calendar-wrap">
+    <div class="cal-nav">
+      <button class="cal-nav-btn" onclick="calPrevMonth()">‹</button>
+      <div class="cal-month-label" id="cal-month-label">Month Year</div>
+      <button class="cal-nav-btn" onclick="calNextMonth()">›</button>
+    </div>
+    <div class="cal-grid" id="cal-grid"></div>
+    <div class="cal-detail" id="cal-detail">
+      <div class="cal-detail-title" id="cal-detail-title"></div>
+      <div class="cal-detail-desc" id="cal-detail-desc"></div>
+    </div>
+  </div>
+</div>
+ 
+<!-- PLAN VIEW -->
+<div id="view-plan" class="view">
+  <div class="plan-wrap" id="plan-content"></div>
+</div>
+ 
+<!-- NUTRITION VIEW -->
+<div id="view-nutrition" class="view">
+  <div class="nutrition-wrap" id="nutrition-content"></div>
+</div>
+ 
+</main>
+ 
+<div class="toast" id="toast"></div>
+ 
+<script>
+// ============================================================
+// PLAN DATA — 52 weeks, 3 active days per week (Mon/Wed/Sat)
+// 2 hours total = ~40min + 40min + 40min spread
+// ============================================================
+ 
+const PLAN_START = new Date(2026, 6, 2); // June 2nd 2026 — adjust as needed to align with user's actual start
+ 
+const PHASES = [
+  { name: 'Foundation', label: 'Foundation', color: 'blue', weeks: [1,4], desc: 'Build aerobic base and movement patterns' },
+  { name: 'Base Build', label: 'Base Build', color: '', weeks: [5,12], desc: 'Increase volume, introduce bodyweight strength' },
+  { name: 'Build 1', label: 'Build 1', color: '', weeks: [13,20], desc: 'Add intensity, obstacle-specific strength' },
+  { name: 'Build 2', label: 'Build 2', color: 'amber', weeks: [21,30], desc: 'Peak training load, event simulation' },
+  { name: 'Peak / Sim', label: 'Peak', color: 'amber', weeks: [31,44], desc: 'Maintain fitness, introduce race-pace work' },
+  { name: 'Taper', label: 'Taper', color: 'green', weeks: [45,51], desc: 'Reduce volume, sharpen for race day' },
+  { name: 'Race Week', label: 'Race Week!', color: 'green', weeks: [52,52], desc: 'Rest, stay loose, race day!' },
+];
+ 
+const NUTRITION_TIPS_BY_WEEK = [
+  "Focus on whole-food carbohydrates this week — oats, sweet potatoes, and brown rice fuel your aerobic base sessions without digestive upset.",
+  "Hydration matters more than you think at low intensity. Aim for 2.5–3L of water daily and add a pinch of salt to meals after sweat sessions.",
+  "Add a post-workout protein window — eat 20–30g protein (eggs, Greek yogurt, chicken) within 45 minutes of finishing your run.",
+  "Try a banana or small handful of dates 30 minutes before workouts for quick glycogen without stomach issues.",
+  "Track how you feel 2 hours after meals. Identify any foods that cause sluggishness during workouts and reduce them.",
+  "Increase leafy greens this week — iron and magnesium in spinach and kale support muscle recovery and sleep quality.",
+  "Introduce an electrolyte drink for runs over 30 minutes. Coconut water is a natural option or use a quality sports drink.",
+  "Reduce alcohol to 1–2 drinks maximum per week. Alcohol impairs sleep quality and delays muscle repair significantly.",
+  "Focus on healthy fats now — avocado, olive oil, and oily fish support joint health as mileage increases.",
+  "Meal prep Sunday: batch-cook proteins and grains to ensure you're not under-fuelling on busy weekdays.",
+  "Add magnesium-rich foods (nuts, seeds, dark chocolate) to support muscle relaxation and sleep depth.",
+  "Collagen supplementation or bone broth can support tendon and connective tissue health as load increases.",
+  "Pre-run nutrition sorted: for sessions under 45 mins, training fasted is fine. Longer sessions need 30–60g carbs beforehand.",
+  "Increase total daily calories by 10–15% to support the higher training volume. Under-eating causes fatigue and injury.",
+  "Experiment with race-day nutrition now. Try gels or energy bars on your long run — not on race day for the first time.",
+  "Protein target: 1.6–2.0g per kg body weight daily. Spread across 3–4 meals for best muscle protein synthesis.",
+  "Add beetroot juice or beetroot to your diet — nitrates naturally improve oxygen efficiency and endurance performance.",
+  "Carb-cycling can help: eat more carbs on hard training days, fewer on rest days. Improves body composition and energy.",
+  "Include tart cherry juice in your evening routine — proven to reduce muscle soreness and improve sleep quality.",
+  "Creatine monohydrate (3–5g daily) is well-researched for improving strength and recovery. Consider adding it now.",
+  "Race simulation fuelling: for a 15K Tough Mudder, aim for 30–60g carbs per hour during the event. Practice this now.",
+  "Reduce fibre 48 hours before long training sessions to prevent GI distress. Stick to white rice, white bread, and plain foods.",
+  "Iron levels can dip with high run mileage. Include red meat 2x per week or spinach with vitamin C to boost absorption.",
+  "Practice drinking while running — you'll need it on race day. Carry a small bottle on all runs over 30 minutes.",
+  "Cut processed sugar and focus on real food energy sources. Your aerobic engine runs better on nutrient-dense fuel.",
+  "Stay on top of vitamin D — especially in Scotland. Low levels impair recovery, immunity, and muscle function. Consider a supplement.",
+  "Reduce training nutrition complexity in taper: eat clean, familiar foods. No new supplements or major diet changes.",
+  "Increase carbohydrates to 60–65% of calories in the final 3 days before race day. Classic carb-loading works.",
+  "Race week hydration: drink until your urine is pale yellow. Start hydrating 48 hours before, not just the morning of.",
+  "Race morning: eat a familiar high-carb meal 2–3 hours before. Porridge with banana and honey is perfect. Avoid fatty foods.",
+];
+ 
+// 3 workout days per week: Mon, Wed, Sat
+// Day of week: 0=Sun,1=Mon,2=Tue,3=Wed,4=Thu,5=Fri,6=Sat
+function getWorkoutDayOfWeek(dayIndex) {
+  const days = [1, 3, 6]; // Mon, Wed, Sat
+  return days[dayIndex % 3];
+}
+ 
+// Build workout data for all 52 weeks
+function buildPlan() {
+  const plan = {}; // key: "YYYY-MM-DD"
+ 
+  for (let week = 1; week <= 52; week++) {
+    const phase = getPhase(week);
+    const workouts = getWeekWorkouts(week, phase);
+    
+    // Monday of this week from plan start
+    const weekStart = new Date(PLAN_START);
+    weekStart.setDate(PLAN_START.getDate() + (week - 1) * 7);
+    
+    // Find Mon, Wed, Sat of this week
+    const dayOffsets = [0, 2, 5]; // Mon=0 from Mon start
+    workouts.forEach((workout, i) => {
+      const d = new Date(weekStart);
+      d.setDate(weekStart.getDate() + dayOffsets[i]);
+      const key = dateKey(d);
+      plan[key] = { week, phase, workout, dayIndex: i };
+    });
+  }
+  return plan;
+}
+ 
+function getPhase(week) {
+  for (const p of PHASES) {
+    if (week >= p.weeks[0] && week <= p.weeks[1]) return p;
+  }
+  return PHASES[0];
+}
+ 
+function dateKey(d) {
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+ 
+function getWeekWorkouts(week, phase) {
+  const phaseName = phase.name;
+  
+  if (phaseName === 'Foundation') {
+    return getFoundationWorkouts(week);
+  } else if (phaseName === 'Base Build') {
+    return getBaseBuildWorkouts(week);
+  } else if (phaseName === 'Build 1') {
+    return getBuild1Workouts(week);
+  } else if (phaseName === 'Build 2') {
+    return getBuild2Workouts(week);
+  } else if (phaseName === 'Peak / Sim') {
+    return getPeakWorkouts(week);
+  } else if (phaseName === 'Taper') {
+    return getTaperWorkouts(week);
+  } else {
+    return getRaceWeekWorkouts(week);
+  }
+}
+ 
+function getFoundationWorkouts(week) {
+  const progressiveRun = [20,22,25,28][week-1] || 25;
+  return [
+    {
+      type: 'run', icon: '🏃', label: 'Easy Run',
+      title: `Easy Aerobic Run (${progressiveRun} min)`,
+      duration: progressiveRun,
+      hrZones: ['z1','z2'],
+      hrDesc: 'Zone 1–2: Conversational pace — you should be able to talk in full sentences.',
+      description: `Build your aerobic engine with easy, conversational running. Focus on form: upright posture, relaxed shoulders, light foot strike. Walk 1–2 minutes if needed. No ego — slow is the goal this phase.`,
+      exercises: [
+        `5 min walk warm-up`,
+        `${progressiveRun-10} min easy run at conversational pace (Zone 1–2)`,
+        `5 min walk cool-down`,
+        `5 min static stretching: hamstrings, calves, hip flexors`
+      ]
+    },
+    {
+      type: 'strength', icon: '💪', label: 'Strength',
+      title: 'Bodyweight Foundation',
+      duration: 35,
+      hrZones: ['z2','z3'],
+      hrDesc: 'Zone 2–3: Moderate effort. Controlled movements, feel the burn.',
+      description: `Build the foundational strength needed for Tough Mudder obstacles — grip, push, pull, squat. All exercises done with perfect form, no equipment needed.`,
+      exercises: [
+        '3x10 Push-ups (or knee push-ups)',
+        '3x12 Bodyweight squats',
+        '3x10 Glute bridges',
+        '3x8 Pike push-ups',
+        '3x15 sec Dead hang (doorframe or low branch)',
+        '3x10 Reverse lunges each leg',
+        '2x30 sec Plank'
+      ]
+    },
+    {
+      type: 'active', icon: '🚶', label: 'Active Recovery',
+      title: 'Hilly Walk / Mobility',
+      duration: 40,
+      hrZones: ['z1'],
+      hrDesc: 'Zone 1: Very light effort. This is active recovery, not a workout.',
+      description: `Terrain familiarity and muscle recovery. Find local hills and uneven ground — this is the closest thing to a Tough Mudder course you can replicate in daily life. End with 10 minutes of mobility work.`,
+      exercises: [
+        '30 min hilly walk on uneven terrain',
+        '5 min hip circles, ankle mobility, shoulder rolls',
+        '5 min foam rolling (use a water bottle if no foam roller)',
+      ]
+    }
+  ];
+}
+ 
+function getBaseBuildWorkouts(week) {
+  const w = week - 4;
+  const runMin = Math.min(25 + w * 2, 40);
+  const strengthSets = w <= 4 ? 3 : 4;
+  return [
+    {
+      type: 'run', icon: '🏃', label: 'Tempo / Easy Run',
+      title: w % 2 === 0 ? `Tempo Run (${runMin} min)` : `Easy Run with Strides (${runMin} min)`,
+      duration: runMin,
+      hrZones: w % 2 === 0 ? ['z2','z3'] : ['z2'],
+      hrDesc: w % 2 === 0 ? 'Zone 2–3: Comfortably hard — can speak a few words but not full sentences.' : 'Zone 2 with brief Zone 4 strides.',
+      description: w % 2 === 0
+        ? `Tempo running builds your lactate threshold — critical for sustaining effort during a 15K obstacle race. Warm up, then run at "comfortably hard" pace for the middle portion.`
+        : `Easy running with short accelerations (strides) to develop leg turnover and neuromuscular fitness without high fatigue.`,
+      exercises: w % 2 === 0
+        ? ['5 min easy warm-up jog', `${Math.round(runMin*0.65)} min tempo pace (Zone 3)`, '5 min easy cool-down', '5 min stretching']
+        : ['5 min easy warm-up jog', `${runMin-10} min easy run`, '4x20 sec strides (fast but relaxed) with 1 min walk between', '5 min walk cool-down']
+    },
+    {
+      type: 'hiit', icon: '⚡', label: 'HIIT / Strength',
+      title: 'Circuit Training',
+      duration: 40,
+      hrZones: ['z3','z4'],
+      hrDesc: 'Zone 3–4: High effort. Breathing hard, hard to speak.',
+      description: `Mudder-specific circuit — combines cardiovascular fitness with the functional strength you need to carry, crawl, climb, and jump over obstacles. Minimal rest between exercises.`,
+      exercises: [
+        `${strengthSets}x12 Burpees`,
+        `${strengthSets}x15 Jump squats`,
+        `${strengthSets}x10 Pull-up progressions (rows under table or negatives)`,
+        `${strengthSets}x12 Mountain climbers (each leg)`,
+        `${strengthSets}x15 Dips on a sturdy chair`,
+        `${strengthSets}x8 Broad jumps`,
+        '2x45 sec Side plank each side'
+      ]
+    },
+    {
+      type: 'run', icon: '🏔️', label: 'Long Run/Walk',
+      title: `Long Effort — Hills (${Math.min(30+w*3,55)} min)`,
+      duration: Math.min(30+w*3,55),
+      hrZones: ['z2','z3'],
+      hrDesc: 'Zone 2 mostly, Zone 3 on climbs. Take a walk break on steep hills.',
+      description: `The most important session of the week. Building time on your feet over uneven terrain. Find the hilliest route possible — even a park with a slope counts. Power-walk steep hills; run the rest.`,
+      exercises: [
+        'Find hilliest available route (park, trail, road)',
+        'Power-hike steep sections, run flatter parts',
+        'Focus on quick feet and relaxed upper body',
+        'Carry water if over 35 minutes'
+      ]
+    }
+  ];
+}
+ 
+function getBuild1Workouts(week) {
+  const w = week - 12;
+  const runMin = Math.min(38 + w * 2, 52);
+  return [
+    {
+      type: 'run', icon: '🏃', label: 'Interval Run',
+      title: `Running Intervals (${runMin} min total)`,
+      duration: runMin,
+      hrZones: ['z3','z4'],
+      hrDesc: 'Zone 3–4 during work intervals. Zone 1–2 during recovery.',
+      description: `Interval training massively improves your aerobic capacity and ability to recover between obstacles. These intervals mimic the effort pattern of a Tough Mudder perfectly.`,
+      exercises: [
+        '10 min easy warm-up',
+        `${w <= 4 ? '6' : '8'}x2 min hard effort (Zone 4) / 2 min easy walk-jog`,
+        '5 min easy cool-down',
+        '5 min stretching + breathing exercises'
+      ]
+    },
+    {
+      type: 'obstacle', icon: '🧗', label: 'Obstacle Prep',
+      title: 'Obstacle-Specific Strength',
+      duration: 42,
+      hrZones: ['z3','z4'],
+      hrDesc: 'Zone 3–4. Short rest between sets to simulate obstacle conditions.',
+      description: `Training specifically for Tough Mudder obstacles: walls, crawls, carries, and grip. Find a local park with monkey bars or a playground for the grip work.`,
+      exercises: [
+        '4x8 Negative pull-ups (jump up, lower slowly 4 sec)',
+        '4x12 Push-ups with pause at bottom',
+        '4x10 Bulgarian split squats each leg',
+        '4x20 Bear crawl (10m forward, 10m back)',
+        '3x8 Towel rows (use a bedsheet over a door)',
+        '4x10 Box jumps (step or low wall)',
+        '3x60 sec Farmer carry (heavy bags in each hand)'
+      ]
+    },
+    {
+      type: 'run', icon: '🏔️', label: 'Long Run',
+      title: `Long Run — Muddy Terrain (${Math.min(45+w*3,65)} min)`,
+      duration: Math.min(45+w*3,65),
+      hrZones: ['z2','z3'],
+      hrDesc: 'Zone 2–3. Conversational to comfortably hard. Embrace the terrain.',
+      description: `Your longest run of the week. Actively seek out mud, trails, and uneven terrain. This directly simulates the race experience. Wear the shoes you plan to race in.`,
+      exercises: [
+        'Trail or park route — the messier, the better',
+        'Include at least one significant hill repeat',
+        'Carry water and a snack (gel or banana)',
+        'Focus on efficient movement over obstacles you encounter naturally'
+      ]
+    }
+  ];
+}
+ 
+function getBuild2Workouts(week) {
+  const w = week - 20;
+  const runMin = Math.min(45 + w * 2, 65);
+  return [
+    {
+      type: 'hiit', icon: '⚡', label: 'HIIT',
+      title: 'Race Simulation Intervals',
+      duration: 45,
+      hrZones: ['z4','z5'],
+      hrDesc: 'Zone 4–5 during work. Push hard. This is race-effort work.',
+      description: `These sessions simulate the explosive effort required between and during obstacles. Combining running with bodyweight work mirrors the stop-start nature of Tough Mudder.`,
+      exercises: [
+        '10 min warm-up jog',
+        `${w <= 5 ? '4' : '5'} rounds: 3 min hard run → 10 burpees → 10 squat jumps → 10 push-ups → 1 min walk`,
+        '5 min easy cool-down',
+        '5 min stretching and breathing'
+      ]
+    },
+    {
+      type: 'strength', icon: '💪', label: 'Strength',
+      title: 'Max Strength / Power',
+      duration: 40,
+      hrZones: ['z3','z4'],
+      hrDesc: 'Zone 3–4. Short rests of 60–90 sec between sets.',
+      description: `Heavy bodyweight work to build the strength-to-weight ratio needed for wall climbs, carries, and grip obstacles. Focus on quality over speed.`,
+      exercises: [
+        '5x5 Pistol squat progressions (or single-leg box squats)',
+        '5x5 Archer push-ups (or max-depth push-ups)',
+        '5x6 Explosive pull-up progressions',
+        '4x10 Single-leg Romanian deadlift (bodyweight)',
+        '4x12 Pike push-up to downward dog',
+        '4x8 Plyometric lunge jumps',
+        '3x45 sec L-sit hold (or tuck hold on chairs)'
+      ]
+    },
+    {
+      type: 'run', icon: '🏔️', label: 'Long Run',
+      title: `Long Trail Run (${Math.min(55+w*2,75)} min)`,
+      duration: Math.min(55+w*2,75),
+      hrZones: ['z2','z3'],
+      hrDesc: 'Zone 2–3. Comfortable aerobic effort. This is your endurance bank.',
+      description: `Peak volume long run. You're building the engine that will carry you through 15km of obstacles. Trails, mud, hills. Embrace discomfort — it's preparing you for race day.`,
+      exercises: [
+        'Trail or off-road route essential this phase',
+        'Run 70%, power-hike 30% on steep sections',
+        'Fuel every 30–40 min (gel, dates, or banana)',
+        'Practice the mental approach of breaking into small chunks'
+      ]
+    }
+  ];
+}
+ 
+function getPeakWorkouts(week) {
+  const w = week - 30;
+  const isSimWeek = w % 3 === 2;
+  return [
+    {
+      type: 'run', icon: '🏃', label: isSimWeek ? 'Race Sim' : 'Tempo',
+      title: isSimWeek ? 'Race Pace Simulation (45 min)' : 'Sustained Tempo (42 min)',
+      duration: isSimWeek ? 45 : 42,
+      hrZones: isSimWeek ? ['z3','z4'] : ['z3'],
+      hrDesc: isSimWeek ? 'Zone 3–4: Race pace effort throughout.' : 'Zone 3: Sustained comfortably hard effort.',
+      description: isSimWeek
+        ? `Run at your goal race pace continuously. This builds confidence and teaches your body to hold race effort. Monitor how you feel — mental strength is as important as physical here.`
+        : `Classic tempo run — comfortably hard, sustainable effort. This is your bread-and-butter fitness builder in the peak phase.`,
+      exercises: isSimWeek
+        ? ['10 min warm-up', '25 min at race pace (Zone 3–4)', '10 min cool-down', 'Note pace and how you felt']
+        : ['8 min warm-up', '26 min tempo (Zone 3)', '8 min cool-down', '5 min stretching']
+    },
+    {
+      type: 'obstacle', icon: '🧗', label: 'Obstacle Prep',
+      title: 'Full Obstacle Circuit',
+      duration: 42,
+      hrZones: ['z3','z4'],
+      hrDesc: 'Zone 3–4: Near race intensity. Minimal rest between exercises.',
+      description: `The closest thing to race day without going to the event. Complete this circuit with minimal rest — target 10 seconds between exercises, 2 minutes between rounds. This is your race rehearsal.`,
+      exercises: [
+        '5 rounds of:',
+        '5 min jog / run',
+        '10 pull-up progressions',
+        '15 burpees',
+        '20m bear crawl',
+        '10 box jumps',
+        '30 sec dead hang',
+        '2 min walk recovery between rounds'
+      ]
+    },
+    {
+      type: 'run', icon: '🏔️', label: 'Long Run',
+      title: `Long Trail Effort (${isSimWeek ? 70 : 65} min)`,
+      duration: isSimWeek ? 70 : 65,
+      hrZones: ['z2','z3'],
+      hrDesc: 'Zone 2–3. Aerobic and comfortable. Save energy for Tuesday.',
+      description: `Your weekend long effort. In peak phase, these runs should feel increasingly familiar and comfortable at this distance. The goal is confident, controlled movement over terrain.`,
+      exercises: [
+        'Off-road / trail essential',
+        'Carry a pack (5–8kg) every other week for load adaptation',
+        'Fuel and hydrate as you will on race day',
+        'Positive self-talk — you\'re nearly ready!'
+      ]
+    }
+  ];
+}
+ 
+function getTaperWorkouts(week) {
+  const w = week - 44;
+  const factor = [0.85, 0.75, 0.65, 0.55, 0.45, 0.40, 0.50][Math.min(w-1,6)];
+  const runMin = Math.round(40 * factor);
+  return [
+    {
+      type: 'run', icon: '🏃', label: 'Easy Run',
+      title: `Taper Run (${runMin} min)`,
+      duration: runMin,
+      hrZones: ['z1','z2'],
+      hrDesc: 'Zone 1–2 only. Easy and comfortable. Stay fresh.',
+      description: `The taper is NOT the time to do extra training. Trust the work you've done. This easy run maintains fitness without accumulating fatigue. Enjoy the reduced volume — your legs are loading up energy.`,
+      exercises: [
+        `${runMin} min easy run — conversational pace only`,
+        '5 min mobility work',
+        'Focus on form, not effort'
+      ]
+    },
+    {
+      type: 'strength', icon: '💪', label: 'Light Strength',
+      title: 'Activation & Mobility',
+      duration: 30,
+      hrZones: ['z2'],
+      hrDesc: 'Zone 2: Light effort. Activating muscles, not building.',
+      description: `Light activation work to keep muscles primed without causing soreness. Avoid anything new or any maximum effort. This is movement practice, not training.`,
+      exercises: [
+        '2x8 Push-ups (easy)',
+        '2x10 Bodyweight squats',
+        '2x8 Pull-up progressions (easy)',
+        '10 min yoga-style mobility flow',
+        '5 min breathing / mental visualisation'
+      ]
+    },
+    {
+      type: 'active', icon: '🚶', label: 'Walk',
+      title: 'Relaxed Walk (30 min)',
+      duration: 30,
+      hrZones: ['z1'],
+      hrDesc: 'Zone 1: Very easy. This is mental recovery.',
+      description: `An easy walk to keep loose and stay sane. The taper can feel frustrating — your body is primed and you want to train. Resist. Use this time for mental prep: visualise the course, obstacles, and finishing.`,
+      exercises: [
+        '25 min relaxed walk',
+        '5 min visualisation: see yourself completing the race',
+        'Stay off your feet for the rest of the day'
+      ]
+    }
+  ];
+}
+ 
+function getRaceWeekWorkouts(week) {
+  return [
+    {
+      type: 'active', icon: '🚶', label: 'Light Movement',
+      title: 'Short Shakeout Jog (20 min)',
+      duration: 20,
+      hrZones: ['z1','z2'],
+      hrDesc: 'Zone 1–2. Easy and relaxed. Just moving, not training.',
+      description: `A gentle shakeout run to keep your legs moving and settle any nerves. Keep it very easy. Focus on your breathing and positive mental state. You are ready.`,
+      exercises: [
+        '15 min easy jog / walk',
+        '5 min gentle stretching',
+        'Lay out your race kit after this session'
+      ]
+    },
+    {
+      type: 'rest', icon: '😴', label: 'REST',
+      title: 'Complete Rest Day',
+      duration: 0,
+      hrZones: [],
+      hrDesc: '',
+      description: `Total rest. Eat well, sleep well, stay off your feet. Hydrate consistently throughout the day. Do not attempt to "sneak in" extra training — you cannot gain fitness in 2 days but you can accumulate fatigue.`,
+      exercises: [
+        'Sleep 8–9 hours',
+        'Hydrate: 3L water minimum',
+        'Eat familiar carb-rich meals',
+        'Lay out and check all race kit'
+      ]
+    },
+    {
+      type: 'run', icon: '🎽', label: 'RACE DAY',
+      title: '🏁 TOUGH MUDDER 15K — RACE DAY!',
+      duration: 0,
+      hrZones: ['z2','z3','z4'],
+      hrDesc: 'Zone 2–4: Let your body guide you. Don\'t sprint from the start.',
+      description: `THIS IS IT. 12 months of graft comes down to today. Eat your race breakfast 2–3 hours before. Warm up with 10 mins of easy jogging and dynamic stretches. Stick with teammates on obstacles. ENJOY IT — you earned this.`,
+      exercises: [
+        '2–3 hr pre-race: porridge with banana and honey',
+        '30 min pre-race: dynamic warm-up + light jog',
+        'Pace the first 3km conservatively',
+        'Fuel every 30–40 min during the race',
+        'Help teammates — that\'s the Tough Mudder ethos',
+        'Cross the finish line and celebrate!'
+      ]
+    }
+  ];
+}
+ 
+// ============================================================
+// STATE & STORAGE
+// ============================================================
+const STORAGE_KEY = 'tm_plan_v2';
+let state = loadState();
+let plan = buildPlan();
+let currentViewDay = getTodayKey();
+let calViewYear, calViewMonth;
+const today = new Date();
+calViewYear = today.getFullYear();
+calViewMonth = today.getMonth();
+ 
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch(e) {}
+  return { completed: {}, notes: {} };
+}
+ 
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+ 
+function getTodayKey() {
+  return dateKey(new Date());
+}
+ 
+// ============================================================
+// COMPUTED
+// ============================================================
+function getTotalWorkoutDays() {
+  return Object.keys(plan).length;
+}
+ 
+function getCompletedCount() {
+  return Object.keys(state.completed).filter(k => state.completed[k]).length;
+}
+ 
+function getProgressPct() {
+  return Math.round((getCompletedCount() / getTotalWorkoutDays()) * 100);
+}
+ 
+function getCurrentWeek() {
+  const todayK = getTodayKey();
+  if (plan[todayK]) return plan[todayK].week;
+  // find nearest
+  const todayD = new Date();
+  let minDiff = Infinity, weekNum = 1;
+  Object.entries(plan).forEach(([k, v]) => {
+    const d = new Date(k);
+    const diff = Math.abs(d - todayD);
+    if (diff < minDiff) { minDiff = diff; weekNum = v.week; }
+  });
+  return weekNum;
+}
+ 
+function updateStats() {
+  const completed = getCompletedCount();
+  const total = getTotalWorkoutDays();
+  const pct = getProgressPct();
+  document.getElementById('header-progress-bar').style.width = pct + '%';
+  document.getElementById('header-progress-pct').textContent = pct + '%';
+  document.getElementById('stat-completed').textContent = completed;
+  document.getElementById('stat-remaining').textContent = total - completed;
+  document.getElementById('stat-week').textContent = getCurrentWeek();
+  const phase = getPhase(getCurrentWeek());
+  document.getElementById('stat-phase').textContent = phase.name.split('/')[0].trim();
+}
+ 
+// ============================================================
+// VIEW MANAGEMENT
+// ============================================================
+function showView(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  const btns = document.querySelectorAll('.nav-btn');
+  btns.forEach(b => { if (b.textContent.toLowerCase() === name || (name==='today' && b.textContent==='Today')) b.classList.add('active'); });
+  if (name === 'calendar') renderCalendar();
+  if (name === 'plan') renderPlan();
+  if (name === 'nutrition') renderNutrition();
+}
+ 
+// ============================================================
+// TODAY VIEW
+// ============================================================
+function renderTodayView(dayKeyStr) {
+  const d = new Date(dayKeyStr + 'T12:00:00');
+  const dayNames = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const isToday = dayKeyStr === getTodayKey();
+  const label = isToday
+    ? `Today — ${dayNames[d.getDay()]}, ${d.getDate()} ${monthNames[d.getMonth()]}`
+    : `${dayNames[d.getDay()]}, ${d.getDate()} ${monthNames[d.getMonth()]} ${d.getFullYear()}`;
+  
+  document.getElementById('today-label').textContent = label;
+  
+  const planEntry = plan[dayKeyStr];
+  
+  // Phase badge
+  const badge = document.getElementById('today-phase-badge');
+  if (planEntry) {
+    const p = planEntry.phase;
+    badge.textContent = p.label;
+    badge.className = 'phase-badge' + (p.color ? ' ' + p.color : '');
+  } else {
+    badge.textContent = 'Rest Day';
+    badge.className = 'phase-badge blue';
+  }
+ 
+  const container = document.getElementById('today-workout-container');
+  const nutritionContainer = document.getElementById('today-nutrition-container');
+ 
+  if (!planEntry) {
+    container.innerHTML = `
+      <div class="workout-card rest-day">
+        <div class="workout-header">
+          <div class="workout-type-icon icon-rest" style="font-size:22px">😴</div>
+          <div class="workout-title-wrap">
+            <div class="workout-type-label">Recovery</div>
+            <div class="workout-title">Rest Day</div>
+          </div>
+        </div>
+        <div class="rest-content">
+          <p>No training today. Rest is when your body gets stronger.</p>
+          <p style="margin-top:8px">Use this time for sleep, nutrition, and mental preparation.</p>
+        </div>
+      </div>`;
+    nutritionContainer.innerHTML = '';
+    return;
+  }
+ 
+  const { week, workout } = planEntry;
+  const completed = state.completed[dayKeyStr] || false;
+  const notes = state.notes[dayKeyStr] || '';
+ 
+  const hrZonesHTML = workout.hrZones.map(z => `<span class="hr-zone-pill ${z}">${z.toUpperCase().replace('Z','Zone ')}</span>`).join('');
+  const exercisesHTML = workout.exercises.map(e => `<li>${e}</li>`).join('');
+ 
+  let iconClass = 'icon-run';
+  if (workout.type === 'strength') iconClass = 'icon-strength';
+  else if (workout.type === 'hiit') iconClass = 'icon-hiit';
+  else if (workout.type === 'rest') iconClass = 'icon-rest';
+  else if (workout.type === 'active') iconClass = 'icon-active';
+  else if (workout.type === 'obstacle') iconClass = 'icon-obstacle';
+ 
+  container.innerHTML = `
+    <div class="workout-card ${completed ? 'complete' : ''}" id="wcard-${dayKeyStr}">
+      <div class="workout-header">
+        <div class="workout-type-icon ${iconClass}">${workout.icon}</div>
+        <div class="workout-title-wrap">
+          <div class="workout-type-label">Week ${week} · ${workout.label}</div>
+          <div class="workout-title">${workout.title}</div>
+        </div>
+        ${workout.duration > 0 ? `<div class="workout-duration-badge">${workout.duration} min</div>` : ''}
+      </div>
+      <div class="workout-meta">
+        <div class="meta-item"><span class="meta-dot" style="background:#e8531a"></span>Week ${week} of 52</div>
+        <div class="meta-item"><span class="meta-dot" style="background:#3b82f6"></span>${planEntry.phase.name}</div>
+        ${workout.duration > 0 ? `<div class="meta-item"><span class="meta-dot" style="background:#22c55e"></span>${workout.duration} min</div>` : ''}
+      </div>
+      <div class="workout-body">
+        <p class="workout-description">${workout.description}</p>
+        ${workout.hrZones.length ? `
+          <div class="hr-zones-row">${hrZonesHTML}</div>
+          <p class="workout-description" style="font-size:12px;color:#4a5d78;margin-bottom:12px">${workout.hrDesc}</p>
+        ` : ''}
+        <ul class="workout-exercises">${exercisesHTML}</ul>
+      </div>
+      <div class="workout-footer">
+        <button class="complete-btn ${completed ? 'done' : ''}" onclick="toggleComplete('${dayKeyStr}')" id="cbtn-${dayKeyStr}">
+          <div class="checkmark"></div>
+          ${completed ? 'Completed ✓' : 'Mark Complete'}
+        </button>
+        <textarea class="notes-input" rows="1" placeholder="How did you feel? Add notes…" onchange="saveNotes('${dayKeyStr}', this.value)" onblur="saveNotes('${dayKeyStr}', this.value)">${notes}</textarea>
+      </div>
+    </div>`;
+ 
+  // Nutrition tip
+  const tipIndex = Math.min(Math.floor((week - 1) / 2), NUTRITION_TIPS_BY_WEEK.length - 1);
+  const tip = NUTRITION_TIPS_BY_WEEK[tipIndex];
+  nutritionContainer.innerHTML = `
+    <div class="nutrition-card">
+      <div class="nutrition-header">
+        <span class="nutrition-icon">🥗</span>
+        <span class="nutrition-title">Nutrition Tip — Week ${week}</span>
+      </div>
+      <p class="nutrition-tip">${tip}</p>
+    </div>`;
+}
+ 
+function toggleComplete(dayKey) {
+  state.completed[dayKey] = !state.completed[dayKey];
+  saveState();
+  renderTodayView(currentViewDay);
+  updateStats();
+  if (state.completed[dayKey]) showToast('Workout logged! 💪');
+}
+ 
+function saveNotes(dayKey, val) {
+  state.notes[dayKey] = val;
+  saveState();
+}
+ 
+function changeDay(delta) {
+  const d = new Date(currentViewDay + 'T12:00:00');
+  d.setDate(d.getDate() + delta);
+  currentViewDay = dateKey(d);
+  renderTodayView(currentViewDay);
+  const planKeys = Object.keys(plan).sort();
+  document.getElementById('btn-prev-day').disabled = currentViewDay <= planKeys[0];
+  document.getElementById('btn-next-day').disabled = currentViewDay >= planKeys[planKeys.length-1];
+}
+ 
+function jumpToToday() {
+  currentViewDay = getTodayKey();
+  renderTodayView(currentViewDay);
+}
+ 
+// ============================================================
+// CALENDAR VIEW
+// ============================================================
+function renderCalendar() {
+  const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('cal-month-label').textContent = `${monthNames[calViewMonth]} ${calViewYear}`;
+ 
+  const grid = document.getElementById('cal-grid');
+  grid.innerHTML = '';
+ 
+  const dayHeaders = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  dayHeaders.forEach(h => {
+    const el = document.createElement('div');
+    el.className = 'cal-day-header';
+    el.textContent = h;
+    grid.appendChild(el);
+  });
+ 
+  const firstDay = new Date(calViewYear, calViewMonth, 1);
+  let startDow = firstDay.getDay(); // 0=Sun
+  startDow = startDow === 0 ? 6 : startDow - 1; // convert to Mon=0
+ 
+  for (let i = 0; i < startDow; i++) {
+    const el = document.createElement('div');
+    el.className = 'cal-day empty';
+    el.innerHTML = '<div class="cal-day-num"></div><div class="cal-dot"></div>';
+    grid.appendChild(el);
+  }
+ 
+  const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+  const todayKey = getTodayKey();
+ 
+  for (let day = 1; day <= daysInMonth; day++) {
+    const d = new Date(calViewYear, calViewMonth, day);
+    const key = dateKey(d);
+    const entry = plan[key];
+    const isToday = key === todayKey;
+    const isComplete = state.completed[key];
+ 
+    const el = document.createElement('div');
+    let cls = 'cal-day';
+    if (isToday) cls += ' today';
+    if (isComplete) cls += ' complete';
+    if (entry) {
+      cls += entry.workout.type === 'rest' ? ' rest-day' : ' has-workout';
+    }
+    el.className = cls;
+ 
+    const shortType = entry ? (entry.workout.type === 'run' ? 'Run' : entry.workout.type === 'strength' ? 'Str' : entry.workout.type === 'hiit' ? 'HIIT' : entry.workout.type === 'obstacle' ? 'Obs' : entry.workout.type === 'active' ? 'Walk' : 'Rest') : '';
+ 
+    el.innerHTML = `
+      <div class="cal-day-num">${day}</div>
+      <div class="cal-dot"></div>
+      ${shortType ? `<div class="cal-day-type">${shortType}</div>` : ''}
+    `;
+ 
+    el.addEventListener('click', () => showCalDetail(key, d, entry));
+    grid.appendChild(el);
+  }
+}
+ 
+function showCalDetail(key, d, entry) {
+  const detail = document.getElementById('cal-detail');
+  const title = document.getElementById('cal-detail-title');
+  const desc = document.getElementById('cal-detail-desc');
+  const dayNames = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+ 
+  if (!entry) {
+    title.textContent = `${dayNames[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]}`;
+    desc.textContent = 'Rest day — no training scheduled.';
+    detail.classList.add('visible');
+    return;
+  }
+ 
+  const completed = state.completed[key];
+  title.innerHTML = `${dayNames[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]} &nbsp; ${completed ? '<span style="color:var(--green);font-size:14px">✓ Done</span>' : ''}`;
+  desc.innerHTML = `<strong style="color:var(--mud-orange)">Week ${entry.week} · ${entry.phase.name}</strong><br>
+    ${entry.workout.icon} <strong>${entry.workout.title}</strong>
+    ${entry.workout.duration > 0 ? ` · ${entry.workout.duration} min` : ''}<br><br>
+    <span style="color:var(--text-secondary)">${entry.workout.description}</span>
+    ${state.notes[key] ? `<br><br><em style="color:var(--text-muted)">📝 ${state.notes[key]}</em>` : ''}`;
+  detail.classList.add('visible');
+}
+ 
+function calPrevMonth() {
+  calViewMonth--;
+  if (calViewMonth < 0) { calViewMonth = 11; calViewYear--; }
+  renderCalendar();
+  document.getElementById('cal-detail').classList.remove('visible');
+}
+ 
+function calNextMonth() {
+  calViewMonth++;
+  if (calViewMonth > 11) { calViewMonth = 0; calViewYear++; }
+  renderCalendar();
+  document.getElementById('cal-detail').classList.remove('visible');
+}
+ 
+// ============================================================
+// PLAN VIEW
+// ============================================================
+function renderPlan() {
+  const content = document.getElementById('plan-content');
+  
+  const phaseSections = PHASES.map(phase => {
+    const phaseWeeks = [];
+    for (let w = phase.weeks[0]; w <= phase.weeks[1]; w++) {
+      phaseWeeks.push(w);
+    }
+    
+    const weekRows = phaseWeeks.map(w => {
+      // Count completed days this week
+      const weekStart = new Date(PLAN_START);
+      weekStart.setDate(PLAN_START.getDate() + (w-1)*7);
+      const dayOffsets = [0,2,5];
+      let total = 0, done = 0;
+      dayOffsets.forEach(off => {
+        const d = new Date(weekStart);
+        d.setDate(weekStart.getDate() + off);
+        const k = dateKey(d);
+        if (plan[k]) {
+          total++;
+          if (state.completed[k]) done++;
+        }
+      });
+      const pct = total > 0 ? Math.round((done/total)*100) : 0;
+      const weekWorkouts = getWeekWorkouts(w, getPhase(w));
+      const desc = weekWorkouts.map(ww => ww.label).join(' · ');
+      return `<div class="week-row" onclick="goToWeek(${w})">
+        <div class="week-num">Wk ${w}</div>
+        <div class="week-desc">${desc}</div>
+        <div class="week-complete-bar"><div class="week-complete-fill" style="width:${pct}%"></div></div>
+        <div style="font-size:11px;color:var(--text-muted);min-width:30px;text-align:right">${done}/${total}</div>
+      </div>`;
+    }).join('');
+ 
+    const colorMap = { blue: 'color:var(--hr-z1)', green: 'color:var(--green)', amber: 'color:var(--amber)', '': 'color:var(--mud-orange)' };
+    return `<div class="phase-section">
+      <div class="phase-title" style="${colorMap[phase.color] || 'color:var(--mud-orange)'}">${phase.name}</div>
+      <div class="phase-subtitle">Weeks ${phase.weeks[0]}–${phase.weeks[1]} · ${phase.desc}</div>
+      ${weekRows}
+    </div>`;
+  }).join('');
+ 
+  content.innerHTML = `
+    <div style="margin-bottom:16px">
+      <div class="hr-legend">
+        <div class="hr-legend-item"><div class="hr-legend-num z1" style="color:var(--hr-z1)">Z1</div><div class="hr-legend-desc">Active Recovery</div><div class="hr-legend-bpm z1" style="color:var(--hr-z1)">50–60% HR</div></div>
+        <div class="hr-legend-item"><div class="hr-legend-num z2" style="color:var(--hr-z2)">Z2</div><div class="hr-legend-desc">Aerobic Base</div><div class="hr-legend-bpm z2" style="color:var(--hr-z2)">60–70% HR</div></div>
+        <div class="hr-legend-item"><div class="hr-legend-num z3" style="color:var(--hr-z3)">Z3</div><div class="hr-legend-desc">Tempo</div><div class="hr-legend-bpm z3" style="color:var(--hr-z3)">70–80% HR</div></div>
+        <div class="hr-legend-item"><div class="hr-legend-num z4" style="color:var(--hr-z4)">Z4</div><div class="hr-legend-desc">Threshold</div><div class="hr-legend-bpm z4" style="color:var(--hr-z4)">80–90% HR</div></div>
+        <div class="hr-legend-item"><div class="hr-legend-num z5" style="color:var(--hr-z5)">Z5</div><div class="hr-legend-desc">Max Effort</div><div class="hr-legend-bpm z5" style="color:var(--hr-z5)">90–100% HR</div></div>
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);text-align:center">HR zones based on % of max heart rate (approx: 220 − your age)</p>
+    </div>
+    ${phaseSections}`;
+}
+ 
+function goToWeek(week) {
+  const weekStart = new Date(PLAN_START);
+  weekStart.setDate(PLAN_START.getDate() + (week-1)*7);
+  currentViewDay = dateKey(weekStart);
+  const entry = plan[currentViewDay];
+  if (!entry) {
+    const dayOffsets = [0,2,5];
+    for (const off of dayOffsets) {
+      const d = new Date(weekStart);
+      d.setDate(weekStart.getDate() + off);
+      const k = dateKey(d);
+      if (plan[k]) { currentViewDay = k; break; }
+    }
+  }
+  showView('today');
+  renderTodayView(currentViewDay);
+}
+ 
+// ============================================================
+// NUTRITION VIEW
+// ============================================================
+function renderNutrition() {
+  document.getElementById('nutrition-content').innerHTML = `
+    <div class="nutrition-section">
+      <div class="nutrition-section-title">🥗 General Principles</div>
+      <div class="nutrition-item">
+        <div class="nutrition-item-title">Fuel the Work</div>
+        <div class="nutrition-item-desc">Match carbohydrate intake to training load. On hard training days eat more carbs (pasta, rice, oats, potatoes). On rest days reduce carbs and focus on protein and vegetables.</div>
+      </div>
+      <div class="nutrition-item">
+        <div class="nutrition-item-title">Protein for Recovery</div>
+        <div class="nutrition-item-desc">Target 1.6–2.0g protein per kg of body weight daily. Spread across 3–4 meals. Good sources: eggs, chicken, fish, Greek yogurt, lentils, cottage cheese.</div>
+      </div>
+      <div class="nutrition-item">
+        <div class="nutrition-item-title">Hydration</div>
+        <div class="nutrition-item-desc">Drink 2.5–3L of water daily, more on training days. Add electrolytes (a pinch of salt in water or coconut water) during any session over 45 minutes or in hot weather.</div>
+      </div>
+    </div>
+ 
+    <div class="nutrition-section">
+      <div class="nutrition-section-title">⏰ Meal Timing</div>
+      <div class="nutrition-item">
+        <div class="nutrition-item-title">Pre-Workout (1–2 hrs before)</div>
+        <div class="nutrition-item-desc">Eat a carb-moderate meal: porridge with banana, toast with eggs, or rice with chicken. Avoid high fat and high fibre before training — these slow digestion and can cause GI distress.</div>
+      </div>
+      <div class="nutrition-item">
+        <div class="nutrition-item-title">During Workouts (45+ min)</div>
+        <div class="nutrition-item-desc">Carry dates, a gel, or a small banana for sessions over 45 minutes. Aim for 30–60g carbohydrates per hour of sustained effort.</div>
+      </div>
+      <div class="nutrition-item">
+        <div class="nutrition-item-title">Post-Workout Window (within 45 min)</div>
+        <div class="nutrition-item-desc">Eat 20–30g protein + fast carbs within 45 minutes. Greek yogurt with berries, a protein shake with banana, or eggs on toast are all ideal.</div>
+      </div>
+    </div>
+ 
+    <div class="nutrition-section">
+      <div class="nutrition-section-title">🏁 Race Week Nutrition</div>
+      <div class="nutrition-item">
+        <div class="nutrition-item-title">3 Days Before: Carb Load</div>
+        <div class="nutrition-item-desc">Increase carbohydrates to 60–65% of total calories for 3 days before race day. Pasta, rice, bread, potatoes. Reduce fat and fibre slightly to top up glycogen stores without digestive issues.</div>
+      </div>
+      <div class="nutrition-item">
+        <div class="nutrition-item-title">Night Before: Keep It Simple</div>
+        <div class="nutrition-item-desc">Eat a familiar, easy-to-digest meal: pasta with a light sauce, or rice with chicken. Nothing new. Sleep 7–9 hours. Hydrate well throughout the day.</div>
+      </div>
+      <div class="nutrition-item">
+        <div class="nutrition-item-title">Race Morning Breakfast</div>
+        <div class="nutrition-item-desc">Eat 2–3 hours before start: porridge with banana and honey is ideal. Avoid anything high in fat or fibre. Have a coffee if you normally drink it — now is not the time to change routine.</div>
+      </div>
+    </div>
+ 
+    <div class="nutrition-section">
+      <div class="nutrition-section-title">💊 Useful Supplements</div>
+      <div class="nutrition-item">
+        <div class="nutrition-item-title">Vitamin D (essential in Scotland)</div>
+        <div class="nutrition-item-desc">Most Scots are deficient due to low sunlight. Low vitamin D impairs recovery, immune function, and muscle strength. Take 1,000–2,000 IU daily, especially October–April.</div>
+      </div>
+      <div class="nutrition-item">
+        <div class="nutrition-item-title">Creatine Monohydrate</div>
+        <div class="nutrition-item-desc">3–5g daily supports strength, power, and recovery. The most-researched supplement in sport. Take consistently regardless of training days. Safe and effective.</div>
+      </div>
+      <div class="nutrition-item">
+        <div class="nutrition-item-title">Magnesium Glycinate</div>
+        <div class="nutrition-item-desc">Supports muscle relaxation, sleep quality, and recovery. Take 300–400mg before bed. Particularly helpful during high training loads.</div>
+      </div>
+      <div class="nutrition-item">
+        <div class="nutrition-item-title">Tart Cherry Extract or Juice</div>
+        <div class="nutrition-item-desc">Reduces muscle soreness and improves sleep quality. Have 30ml concentrate or a 250ml glass in the evening. Most useful during heavy training phases (weeks 20–40).</div>
+      </div>
+    </div>
+ 
+    <div class="nutrition-section">
+      <div class="nutrition-section-title">🚫 Things to Minimise</div>
+      <div class="nutrition-item">
+        <div class="nutrition-item-title">Alcohol</div>
+        <div class="nutrition-item-desc">Alcohol impairs muscle protein synthesis, sleep quality, and recovery — even in modest amounts. Limit to 1–2 units maximum per week during key training phases.</div>
+      </div>
+      <div class="nutrition-item">
+        <div class="nutrition-item-title">Ultra-Processed Foods</div>
+        <div class="nutrition-item-desc">High in refined sugar, additives, and low in nutrients. They don't support training adaptations and can cause energy crashes. Aim for 80% whole foods, 20% flexibility.</div>
+      </div>
+    </div>`;
+}
+ 
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2500);
+}
+ 
+// ============================================================
+// INIT
+// ============================================================
+function init() {
+  currentViewDay = getTodayKey();
+  // If today is before plan starts, show first day
+  const planKeys = Object.keys(plan).sort();
+  if (currentViewDay < planKeys[0]) currentViewDay = planKeys[0];
+  if (currentViewDay > planKeys[planKeys.length-1]) currentViewDay = planKeys[planKeys.length-1];
+  
+  renderTodayView(currentViewDay);
+  updateStats();
+  
+  // Nav button active state fix
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.nav-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+    });
+  });
+}
+ 
+init();
+</script>
+</body>
+</html>
